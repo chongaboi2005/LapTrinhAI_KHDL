@@ -1,0 +1,54 @@
+{
+  "model_name": "HGB (log1p y) - Tuned",
+  "target_column": "price",
+  "target_unit": "USD",
+  "target_transform": "log1p / expm1",
+  "dataset_clean": "data/used_cars_clean.csv",
+  "n_train": 3204,
+  "n_test": 802,
+  "feature_columns": [
+    "brand",
+    "model",
+    "model_year",
+    "milage",
+    "fuel_type",
+    "horsepower",
+    "engine_size_l",
+    "cylinders",
+    "is_turbo",
+    "transmission_type",
+    "transmission_speeds",
+    "ext_col_group",
+    "int_col_group",
+    "accident",
+    "clean_title"
+  ],
+  "random_state": 42,
+  "best_params": {
+    "min_samples_leaf": 30,
+    "max_leaf_nodes": 45,
+    "max_iter": 500,
+    "learning_rate": 0.07,
+    "l2_regularization": 0.5
+  },
+  "metrics_cv_5fold": {
+    "rmse_usd": 23383.48,
+    "rmse_std_usd": 4879.31,
+    "mae_usd": 9207.17,
+    "r2": 0.782,
+    "mape_pct": 21.92
+  },
+  "metrics_test": {
+    "rmse_usd": 20620.89,
+    "mae_usd": 7915.88,
+    "r2": 0.8438,
+    "mape_pct": 19.99
+  },
+  "library_versions": {
+    "python": "3.12.6",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  }
+}
